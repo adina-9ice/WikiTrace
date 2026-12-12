@@ -1,87 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
-  <meta name="description" content="Discover Wikipedia articles to improve, explore how knowledge changes, and prepare a contribution with WikiTrace.">
-  <title>WikiTrace — Find the next thing worth improving</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WikiTrace</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#home" aria-label="WikiTrace home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Wiki<span class="brand-light">Trace</span></span>
-      </a>
-      <div class="workspace-label">YOUR WORKSPACE</div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span><kbd>01</kbd></button>
-        <button class="nav-link" data-view="analyse"><span class="nav-icon">⌁</span><span>Analyse</span><kbd>02</kbd></button>
-        <button class="nav-link" data-view="contribute"><span class="nav-icon">＋</span><span>Contribute</span><kbd>03</kbd></button>
-      </nav>
-      <div class="sidebar-divider"></div>
-      <div class="workspace-label">YOUR RESEARCH</div>
-      <button class="side-item" id="saved-nav"><span class="side-icon">◇</span>Saved articles<span class="saved-count" id="saved-count">0</span></button>
-      <div class="sidebar-note">
-        <div class="note-icon">✳</div>
-        <strong>Knowledge grows<br>when we share it.</strong>
-        <p>Every edit starts with a question worth asking.</p>
-        <span class="note-spark">✳</span>
-      </div>
-      <div class="sidebar-bottom"><span class="live-dot"></span> Connected to Wikimedia <span class="version">BETA</span></div>
-    </aside>
+<header><b>WikiTrace</b>
+ <button data-tab="find" aria-pressed="true">Discover</button>
+ <button data-tab="history" aria-pressed="false">Analyse</button>
+ <button data-tab="voice" aria-pressed="false">Contribute</button>
+</header>
+<main>
+ <div class="intro"><h1>WikiTrace</h1><p>Discover articles to improve, analyse their history and contribute with your voice.</p></div>
+ <p id="status" role="status"></p>
 
-    <main class="main-area" id="home">
-      <header class="topbar">
-        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Discover</strong></div>
-        <div class="topbar-actions"><span class="api-status"><i></i> Wikipedia data live</span><button class="avatar" aria-label="Your profile">W</button></div>
-      </header>
-
-      <section class="view active" id="view-discover">
-        <div class="page-heading">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE KNOWLEDGE FRONTIER</div><h1>Find the next thing<br><em>worth improving.</em></h1>
-          <p class="heading-copy">Every article has a story. Find the gaps, follow the changes,<br class="desktop-break"> and help make knowledge more complete.</p></div>
-          <div class="heading-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">W</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span></div>
-        </div>
-        <div class="search-panel">
-          <div class="search-topline"><span class="search-icon">⌕</span><input id="topic-search" type="search" placeholder="Try a topic — e.g. coral reefs, Yoruba history…" autocomplete="off"><button id="search-button" class="search-button">Explore <span>↗</span></button></div>
-          <div class="search-bottom"><span>POPULAR STARTING POINTS</span><div class="suggestion-list"><button class="suggestion" data-query="Coral reefs">Coral reefs</button><button class="suggestion" data-query="African architecture">African architecture</button><button class="suggestion" data-query="Women in science">Women in science</button><button class="suggestion" data-query="Yoruba history">Yoruba history</button></div><span class="search-shortcut">↵</span></div>
-        </div>
-        <div class="section-heading"><div><div class="eyebrow">A GOOD PLACE TO BEGIN</div><h2 id="results-title">A few places that need a closer look</h2></div><div class="result-meta" id="result-meta">Curated starting points <span>✳</span></div></div>
-        <div class="results-grid" id="results-grid" aria-live="polite">
-          <article class="article-card featured-card" data-demo-card>
-            <div class="card-top"><span class="topic-tag green-tag">BIODIVERSITY</span><button class="bookmark" aria-label="Save coral reef article" data-save="Coral reef">◇</button></div><h3>Coral reef</h3><p class="article-desc">Underwater ecosystems built by reef-building corals. A living structure with a story still being written.</p><div class="task-list"><span class="task-label">POTENTIAL NEXT STEPS</span><span class="task-chip"><i class="chip-dot amber"></i>Expand regional coverage</span><span class="task-chip"><i class="chip-dot teal"></i>Review citation depth</span></div><div class="card-footer"><span class="wiki-wordmark">W <span>Wikipedia</span></span><button class="text-link open-article" data-title="Coral reef">Explore article <b>↗</b></button></div></article>
-          <article class="article-card" data-demo-card><div class="card-top"><span class="topic-tag lavender-tag">CULTURE &amp; HISTORY</span><button class="bookmark" aria-label="Save Nok culture article" data-save="Nok culture">◇</button></div><h3>Nok culture</h3><p class="article-desc">An early Iron Age population in central Nigeria, known for distinctive terracotta sculpture.</p><div class="task-list"><span class="task-label">POTENTIAL NEXT STEPS</span><span class="task-chip"><i class="chip-dot violet"></i>Explore language coverage</span><span class="task-chip"><i class="chip-dot amber"></i>Add cultural context</span></div><div class="card-footer"><span class="wiki-wordmark">W <span>Wikipedia</span></span><button class="text-link open-article" data-title="Nok culture">Explore article <b>↗</b></button></div></article>
-          <article class="article-card" data-demo-card><div class="card-top"><span class="topic-tag peach-tag">SCIENCE</span><button class="bookmark" aria-label="Save women in science article" data-save="Women in science">◇</button></div><h3>Women in science</h3><p class="article-desc">The history and contributions of women in scientific fields across eras and disciplines.</p><div class="task-list"><span class="task-label">POTENTIAL NEXT STEPS</span><span class="task-chip"><i class="chip-dot amber"></i>Check representation by region</span><span class="task-chip"><i class="chip-dot teal"></i>Review article structure</span></div><div class="card-footer"><span class="wiki-wordmark">W <span>Wikipedia</span></span><button class="text-link open-article" data-title="Women in science">Explore article <b>↗</b></button></div></article>
-        </div>
-        <div class="results-empty hidden" id="results-empty"></div>
-        <div class="source-note"><span>ⓘ</span> Improvement ideas are research prompts, not editorial verdicts. Always verify against the article and its sources.</div>
-      </section>
-
-      <section class="view" id="view-analyse">
-        <div class="subpage-heading"><div class="eyebrow"><span class="eyebrow-line"></span> FOLLOW THE STORY</div><h1>Knowledge is always<br><em>in motion.</em></h1><p>See what changed, when it changed, and how the story travels between languages.</p></div>
-        <div class="analysis-search panel"><div class="field-wrap"><label for="analyse-title">WIKIPEDIA ARTICLE</label><div class="input-with-button"><input id="analyse-title" value="Earth" placeholder="Search for an article…"><button id="analyse-button" class="primary-button">Analyse <span>↗</span></button></div></div><div class="analysis-mode"><span>01</span><div><strong>Revision trail</strong><small>Recent edits over time</small></div><span class="mode-divider"></span><span>02</span><div><strong>Across languages</strong><small>Coverage and context</small></div></div></div>
-        <div class="analysis-grid"><section class="panel history-panel"><div class="panel-heading"><div><span class="panel-kicker">THE REVISION TRAIL</span><h2 id="history-title">Earth <span class="wiki-inline">W</span></h2></div><button class="icon-button" id="refresh-history" aria-label="Refresh revision history">↻</button></div><div class="history-summary" id="history-summary"><span class="history-count">Loading revisions…</span></div><div class="timeline" id="timeline"><div class="loading-state">Fetching article history from Wikipedia…</div></div><a class="panel-foot-link" id="history-link" href="https://en.wikipedia.org/wiki/Earth" target="_blank" rel="noreferrer">View full history on Wikipedia <span>↗</span></a></section>
-        <section class="panel language-panel"><div class="panel-heading"><div><span class="panel-kicker">ONE SUBJECT, MANY STORIES</span><h2>Across languages</h2></div><span class="language-count" id="language-count">—</span></div><p class="panel-intro" id="language-intro">Explore language editions linked to this article.</p><div class="language-feature" id="language-feature"><div class="loading-state">Finding connected language editions…</div></div><div class="language-list" id="language-list"></div><a class="panel-foot-link" id="languages-link" href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Explore language links <span>↗</span></a></section></div>
-        <div class="source-note"><span>ⓘ</span> Revision summaries and language links are provided by Wikipedia. Differences need human interpretation and source checking.</div>
-      </section>
-
-      <section class="view" id="view-contribute">
-        <div class="subpage-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR KNOWLEDGE, YOUR VOICE</div><h1>Make space for<br><em>what you know.</em></h1><p>Shape a thought into a clear, sourced contribution. You stay in control at every step.</p></div>
-        <div class="contribute-layout"><section class="panel draft-panel"><div class="panel-heading"><div><span class="panel-kicker">CONTRIBUTION WORKSPACE</span><h2>Start with what you know</h2></div><span class="draft-state"><i></i> Private draft</span></div><div class="draft-subhead"><div><strong>Potential contribution</strong><small>Nothing here is published automatically.</small></div><div class="voice-badge">♩ <span>VOICE ASSIST</span></div></div><div class="editor-toolbar"><button id="format-button" title="Format draft">Aa <span>Format</span></button><span></span><button id="clear-draft" title="Clear draft">Clear draft</button></div><textarea id="draft-editor" placeholder="Share a fact, a story, or a question you think deserves a place in the record…" spellcheck="true"></textarea><div class="voice-row"><button id="voice-button" class="voice-button"><span class="mic-icon">♩</span><span id="voice-label">Start speaking</span><span class="voice-hint">Browser voice input</span></button><span class="word-count" id="word-count">0 words</span></div><div class="editor-actions"><button id="organise-button" class="primary-button">Organise my draft <span>✳</span></button><span>Prototype uses a simple outline. Verify every claim and source.</span></div></section>
-        <aside class="review-column"><section class="panel guidance-panel"><div class="panel-heading"><div><span class="panel-kicker">A LITTLE GUIDANCE</span><h2>Strong contributions</h2></div><span class="guidance-icon">✳</span></div><ul class="guidance-list"><li><span class="guidance-check">✓</span><div><strong>Start with a reliable source</strong><p>Published sources help readers verify what they learn.</p></div></li><li><span class="guidance-check">✓</span><div><strong>Keep a neutral point of view</strong><p>Describe what sources say without promoting a side.</p></div></li><li><span class="guidance-check">✓</span><div><strong>Give the context</strong><p>Explain when, where, and who a fact is about.</p></div></li></ul><a class="panel-foot-link" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability" target="_blank" rel="noreferrer">Read Wikipedia's sourcing guidance <span>↗</span></a></section><section class="review-card"><span class="review-star">✳</span><div><strong>You're the editor.</strong><p>WikiTrace can help organize your thoughts, but only you decide what to verify and contribute.</p></div></section></aside></div>
-        <div class="source-note"><span>ⓘ</span> Voice input uses your browser speech service and its privacy settings. Drafts stay in this page and are not sent to Wikipedia.</div>
-      </section>
-
-      <footer class="app-footer"><span>WikiTrace <b>·</b> A more complete picture of knowledge.</span><div><a href="https://www.wikipedia.org/" target="_blank" rel="noreferrer">Wikimedia</a><a href="https://www.mediawiki.org/wiki/API:Main_page" target="_blank" rel="noreferrer">Data sources</a><span class="built-by">Built by Eagletech HQ</span><span>Prototype · 2026</span></div></footer>
-    </main>
+ <section id="find">
+  <div class="card row">
+   <label>Topic<select id="topic"><option>Benue State</option><option>Nigeria</option><option>Nigerian musicians</option><option>African writers</option><option>Women in science</option></select></label>
+   <label>Needs<select id="task"><option value='hastemplate:"Citation needed"'>Add a reference</option><option value='hastemplate:"Unreferenced"'>Article with no references</option><option value='hastemplate:"Copy edit"'>Fix grammar</option><option value='-insource:"infobox"'>Add an infobox</option></select></label>
+   <button class="main" id="go">Find articles</button>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="results"></div>
+  <div id="work"></div>
+ </section>
+
+ <section id="history" hidden><div id="edits" class="card">Open an article in Discover first.</div></section>
+
+ <section id="voice" hidden><div class="card">
+  <h2>Speak your contribution</h2>
+  <p><button class="main" id="speak">Start speaking</button> <button id="copy">Copy text</button></p>
+  <textarea id="draft" aria-label="Your draft" placeholder='Speak or type here. Say "full stop" or "comma".'></textarea>
+  <p>Check every fact and add a source before publishing.</p>
+ </div></section>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
