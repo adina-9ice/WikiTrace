@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WikiTrace</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><b>WikiTrace</b>
+ <button data-tab="find" aria-pressed="true">Discover</button>
+ <button data-tab="history" aria-pressed="false">Analyse</button>
+ <button data-tab="voice" aria-pressed="false">Contribute</button>
+</header>
+<main>
+ <div class="intro"><h1>WikiTrace</h1><p>Discover articles to improve, analyse their history and contribute with your voice.</p></div>
+ <p id="status" role="status"></p>
+
+ <section id="find">
+  <div class="card row">
+   <label>Topic<select id="topic"><option>Benue State</option><option>Nigeria</option><option>Nigerian musicians</option><option>African writers</option><option>Women in science</option></select></label>
+   <label>Needs<select id="task"><option value='hastemplate:"Citation needed"'>Add a reference</option><option value='hastemplate:"Unreferenced"'>Article with no references</option><option value='hastemplate:"Copy edit"'>Fix grammar</option><option value='-insource:"infobox"'>Add an infobox</option></select></label>
+   <button class="main" id="go">Find articles</button>
+  </div>
+  <div id="results"></div>
+  <div id="work"></div>
+ </section>
+
+ <section id="history" hidden><div id="edits" class="card">Open an article in Discover first.</div></section>
+
+ <section id="voice" hidden><div class="card">
+  <h2>Speak your contribution</h2>
+  <p><button class="main" id="speak">Start speaking</button> <button id="copy">Copy text</button></p>
+  <textarea id="draft" aria-label="Your draft" placeholder='Speak or type here. Say "full stop" or "comma".'></textarea>
+  <p>Check every fact and add a source before publishing.</p>
+ </div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
